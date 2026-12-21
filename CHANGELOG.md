@@ -38,6 +38,13 @@ reasoning that makes it worth keeping.
   with the `grid` argument that the operator passes, because it no longer sees the methods of the
   other test file. `runprofiler.jl` and `runtimings.jl` are timing scripts, not tests, and move from
   `test/` to `scripts/`. Nothing under `src/` changes.
+- **ExplicitImports quality tests.** `test/quality/explicit_imports.jl` runs
+  `test_explicit_imports(VortexCollisions)` in the `core` test group with
+  `all_explicit_imports_are_public` and `all_qualified_accesses_are_public` enabled
+  (ignoring the three non-public qualified types `AbstractFFTs.ScaledPlan`,
+  `FFTW.rFFTWPlan` and `HDF5.Dataset`) and `no_implicit_imports = false` while the
+  package still uses implicit imports. `test/Project.toml` adds `ExplicitImports`
+  with `[compat] ExplicitImports = "1.15"`.
 
 ### Bug Fixes
 

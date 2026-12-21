@@ -4,6 +4,7 @@ const GROUPS = isempty(ARGS) ? ["core", "slow"] : ARGS
 
 if "core" in GROUPS
     @safetestset "Aqua" include("quality/aqua.jl")
+    @safetestset "ExplicitImports" include("quality/explicit_imports.jl")
     @safetestset "Grid" include("grid.jl")
     @safetestset "Fourier transform" include("fourier_transform.jl")
     @safetestset "Fourier operators" include("fourier_operators.jl")
